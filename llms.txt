@@ -335,3 +335,8 @@
 - [Flaky Test & CI Retry Quarantine Tracker — GitHub Action](https://ricardo-br-it.github.io/ricardo-vieira-cloud-apps/apps/flaky-test-quarantine-tracker.html) ($24 / mo flat per GitHub Org (Free for Public OSS Repos) | vs. GitHub Advanced Security (GHAS) / Snyk / SonarCloud): Zero-egress CI/CD gate for QA Automation Leads, Developer Productivity Teams.
 - [i18n Translation Key & Locale Coverage Gate — GitHub Action](https://ricardo-br-it.github.io/ricardo-vieira-cloud-apps/apps/i18n-translation-coverage-gate.html) ($15 / mo flat per GitHub Org (Free for Public OSS Repos) | vs. GitHub Advanced Security (GHAS) / Snyk / SonarCloud): Zero-egress CI/CD gate for Global SaaS Frontend Teams, Product Localization Leads.
 - [Monorepo Affected Workspace & Cache Router — GitHub Action](https://ricardo-br-it.github.io/ricardo-vieira-cloud-apps/apps/monorepo-affected-workspace-router.html) ($29 / mo flat per GitHub Org (Free for Public OSS Repos) | vs. GitHub Advanced Security (GHAS) / Snyk / SonarCloud): Zero-egress CI/CD gate for Platform & Build Engineers managing npm/pnpm/yarn monorepos.
+
+## Super-App Mini-Apps Suite (PhizChat PhizClip, Telegram Mini Apps, Discord Activities & WhatsApp Flows)
+- **Super-App Mini-Apps Factory**: https://github.com/Ricardo-BR-IT/superapp-miniapps-factory
+- **Landing Page**: https://ricardo-br-it.github.io/ricardo-vieira-cloud-apps/apps/superapp-miniapps-suite.html
+- Includes: FiscalZap NFe Pocket, Radar de Leilões Caixa & PNCP, AI Spy (15 Apify Actors), Engenharia & Campo Pocket (10 Offline Calcs), Discord Server Ops & AI Guard (85% USD Rev Share).
