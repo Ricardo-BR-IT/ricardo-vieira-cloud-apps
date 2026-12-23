@@ -37,11 +37,12 @@
     <div class="hero">
       <div class="tag">Write Once · Monetize on 4 Chat Super-Apps</div>
       <h1>🚀 Super-App Mini-Apps Suite (PhizChat · Telegram · Discord · WhatsApp)</h1>
-      <p>Frota de <strong>5 Mini-Apps HTML5/JS</strong> construídos com o SDK universal <code>PlatformBridge</code> (Telegram Stars <code>XTR</code> + AdsGram, Discord Premium Apps 85% USD, PhizChat <code>PhizClip pz.*</code> + PhizPay e WhatsApp Flows v6.0 com Stripe Live).</p>
+      <p>Frota de <strong>5 Mini-Apps HTML5/JS</strong> construídos com o SDK universal <code>PlatformBridge</code> (Telegram Stars <code>XTR</code> + AdsGram, Discord Premium Apps 85% USD, PhizChat <code>PhizClip pz.*</code> + PhizPay e WhatsApp Flows v6.0 com Checkout Multi-Gateway Asaas / Mercado Pago / Polar.sh / Lemon Squeezy / Pix).</p>
       <div>
         <a class="btn btn-blue" href="https://github.com/Ricardo-BR-IT/superapp-miniapps-factory" target="_blank" rel="noopener">Ver Repositório GitHub ↗</a>
-        <a class="btn btn-green" href="https://buy.stripe.com/8x214pgMF3lU3tWcEr9MY00" target="_blank" rel="noopener">Assinar Starter R$ 39/mês ↗</a>
-        <a class="btn btn-purple" href="https://buy.stripe.com/00w6oJdAt1dM9Skawj9MY01" target="_blank" rel="noopener">Assinar Pro R$ 129/mês ↗</a>
+        <a class="btn btn-green" href="https://sefaz-ai-nfe-api.onrender.com/dashboard.html?plan=starter#billing" target="_blank" rel="noopener">Assinar Starter R$ 39/mês (Pix/Asaas/USD) ↗</a>
+        <a class="btn btn-purple" href="https://sefaz-ai-nfe-api.onrender.com/dashboard.html?plan=pro#billing" target="_blank" rel="noopener">Assinar Pro R$ 129/mês (Pix/Asaas/USD) ↗</a>
+        <button type="button" class="btn" style="background:#059669;color:#fff;border:1px solid #34d399;cursor:pointer;" onclick="openPixModal('starter', 39)">⚡ Pix Instantâneo (Copia-e-Cola)</button>
       </div>
     </div>
     <div class="grid">
@@ -53,5 +54,65 @@
     </div>
     <p style="font-size:13px;color:#94a3b8;">← <a href="../catalog.html" style="color:#60a5fa;">Voltar ao Catálogo Completo (Ricardo Vieira Forge Cloud)</a> · Contato &amp; Parceria PhizClip: <a href="mailto:souza@usa.com" style="color:#60a5fa;">souza@usa.com</a></p>
   </div>
+
+  <div id="pix-modal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.82);z-index:999;align-items:center;justify-content:center;padding:16px;">
+    <div style="background:#0f172a;border:1px solid #10b981;border-radius:14px;max-width:560px;width:100%;padding:22px;color:#f3f4f6;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="color:#34d399;font-size:16px;">⚡ Pix Instantâneo BACEN EMV (souza@usa.com)</strong>
+        <button type="button" onclick="closePixModal()" style="background:#1f2937;color:#e5e7eb;border:1px solid #374151;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:700;">✕</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <button type="button" onclick="openPixModal('starter', 39)" style="background:#2563eb;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Starter R$ 39</button>
+        <button type="button" onclick="openPixModal('pro', 129)" style="background:#10b981;color:#052e16;border:none;padding:6px 12px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Pro R$ 129</button>
+        <button type="button" onclick="openPixModal('scale', 299)" style="background:#7c3aed;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Scale R$ 299</button>
+      </div>
+      <div id="pix-modal-plan" style="font-size:13px;color:#93c5fd;font-weight:700;margin-bottom:8px;"></div>
+      <textarea id="pix-modal-code" readonly rows="4" style="width:100%;background:#020617;color:#6ee7b7;border:1px solid #047857;border-radius:8px;padding:10px;font-family:monospace;font-size:12px;resize:none;"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button type="button" onclick="copyModalPix()" style="background:#10b981;color:#052e16;border:none;padding:9px 16px;border-radius:8px;font-weight:800;cursor:pointer;">📋 Copiar Pix Copia-e-Cola</button>
+        <a href="https://sefaz-ai-nfe-api.onrender.com/dashboard.html#billing" target="_blank" rel="noopener" style="background:#2563eb;color:#fff;padding:9px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px;">Abrir Checkout Asaas / MP / Polar ↗</a>
+      </div>
+      <div id="pix-copy-status" style="margin-top:8px;font-size:12px;color:#34d399;"></div>
+    </div>
+  </div>
+
+  <script>
+    function emvField(tag, val) {
+      const s = String(val);
+      return tag + String(s.length).padStart(2, '0') + s;
+    }
+    function crc16Ccitt(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= (str.charCodeAt(i) & 0xFF) << 8;
+        for (let b = 0; b < 8; b++) {
+          crc = (crc & 0x8000) ? (((crc << 1) ^ 0x1021) & 0xFFFF) : ((crc << 1) & 0xFFFF);
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+    function buildPixCode(plan, amount) {
+      const mai = emvField('00', 'br.gov.bcb.pix') + emvField('01', 'souza@usa.com') + emvField('02', ('SUPERAPP ' + plan).toUpperCase());
+      const txid = ('SUP' + plan.toUpperCase() + Date.now().toString(36).toUpperCase().slice(-5)).replace(/[^A-Z0-9]/g, '').slice(0, 25);
+      const p = emvField('00', '01') + emvField('26', mai) + emvField('52', '0000') + emvField('53', '986') + emvField('54', Number(amount).toFixed(2)) + emvField('58', 'BR') + emvField('59', 'RICARDO VIEIRA FORGE') + emvField('60', 'SAQUAREMA') + emvField('62', emvField('05', txid)) + '6304';
+      return p + crc16Ccitt(p);
+    }
+    function openPixModal(plan, amount) {
+      const modal = document.getElementById('pix-modal');
+      document.getElementById('pix-modal-plan').textContent = plan.toUpperCase() + ' — R$ ' + Number(amount).toFixed(2).replace('.', ',') + '/mês';
+      document.getElementById('pix-modal-code').value = buildPixCode(plan, amount);
+      document.getElementById('pix-copy-status').textContent = '';
+      modal.style.display = 'flex';
+    }
+    function closePixModal() {
+      document.getElementById('pix-modal').style.display = 'none';
+    }
+    function copyModalPix() {
+      const val = document.getElementById('pix-modal-code').value;
+      navigator.clipboard.writeText(val).then(() => {
+        document.getElementById('pix-copy-status').textContent = '✅ Pix Copia-e-Cola (CRC16-CCITT) copiado! Após pagar, envie o comprovante para souza@usa.com.';
+      });
+    }
+  </script>
 </body>
 </html>
